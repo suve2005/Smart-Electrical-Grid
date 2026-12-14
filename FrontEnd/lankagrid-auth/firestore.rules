@@ -28,7 +28,16 @@ service cloud.firestore {
         ]
         && request.resource.data.email == request.auth.token.email;
 
-      allow update, delete: if false;
+      allow update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80;
+
+      allow delete: if false;
     }
 
     match /{document=**} {
