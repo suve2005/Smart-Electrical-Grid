@@ -32,6 +32,9 @@ let profileOriginalName = "";
 let saveInProgress = false;
 let profileRequestId = 0;
 let localSettings = loadLocalSettings();
+if (window.LankaGridTheme) {
+  localSettings.display.theme = window.LankaGridTheme.getTheme();
+}
 
 function setStatus(element, message, kind = "") {
   element.textContent = message;
@@ -65,6 +68,14 @@ function populateSettings() {
     if (input.type === "checkbox") input.checked = Boolean(value);
     else input.value = String(value);
   });
+}
+
+function syncThemeSetting(event) {
+  const theme = event.detail?.theme;
+  if (theme !== "dark" && theme !== "light") return;
+  localSettings.display.theme = theme;
+  const selector = document.querySelector('[data-setting="display.theme"]');
+  if (selector) selector.value = theme;
 }
 
 function setProfileAvailability() {
@@ -288,6 +299,11 @@ function saveLocalGroup(group) {
   }
 }
 
+document.addEventListener("lg-theme-change", syncThemeSetting);
+document.querySelector('[data-setting="display.theme"]').addEventListener("change", (event) => {
+  window.LankaGridTheme?.setTheme(event.currentTarget.value);
+});
+
 document.querySelectorAll("[data-settings-tab]").forEach((tab) => {
   tab.id = `tab-${tab.dataset.settingsTab}`;
   document.querySelector(`[data-settings-pane="${tab.dataset.settingsTab}"]`)
@@ -316,6 +332,7 @@ cancelButton.addEventListener("click", () => {
     profileName.value = profileOriginalName || currentUser?.displayName || "";
   } else if (activeTab === "notifications" || activeTab === "thresholds" || activeTab === "display") {
     localSettings = loadLocalSettings();
+    localSettings.display.theme = window.LankaGridTheme?.getTheme() || "dark";
     populateSettings();
   } else {
     clearPasswordFields();

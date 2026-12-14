@@ -3,12 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Review and generate LankaGrid network performance reports.">
   <title>Reports · LankaGrid</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      var theme = localStorage.getItem("lg-theme");
+      document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    } catch (error) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/reports.css">
+  <script src="js/theme.js" defer></script>
   <script src="js/layout.js" defer></script>
   <script src="js/mock-data.js" defer></script>
   <script src="js/reports.js" defer></script>

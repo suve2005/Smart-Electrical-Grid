@@ -3,12 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Model, simulate and review power grid engineering scenarios.">
   <title>Engineering Workbench · LankaGrid</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      var theme = localStorage.getItem("lg-theme");
+      document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    } catch (error) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/workbench.css">
+  <script src="js/theme.js" defer></script>
   <script src="js/layout.js" defer></script>
   <script src="js/mock-data.js" defer></script>
   <script src="js/workbench.js" defer></script>
@@ -139,7 +149,7 @@
               </div>
               <div class="chart-wrap">
                 <svg class="voltage-chart" viewBox="0 0 640 230" role="img" aria-label="Voltage profile chart comparing before and after values">
-                  <defs><linearGradient id="after-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#655ff5" stop-opacity=".24"/><stop offset="1" stop-color="#655ff5" stop-opacity="0"/></linearGradient></defs>
+                  <defs><linearGradient id="after-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--theme-chart-after)" stop-opacity=".24"/><stop offset="1" stop-color="var(--theme-chart-after)" stop-opacity="0"/></linearGradient></defs>
                   <g class="chart-grid">
                     <line x1="56" y1="27" x2="620" y2="27"/><line x1="56" y1="68" x2="620" y2="68"/>
                     <line x1="56" y1="109" x2="620" y2="109"/><line x1="56" y1="150" x2="620" y2="150"/><line x1="56" y1="191" x2="620" y2="191"/>
@@ -168,7 +178,7 @@
               </div>
               <div class="network-map">
                 <svg viewBox="0 0 350 208" role="img" aria-label="Schematic network preview showing five connected substations">
-                  <defs><pattern id="map-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#33435e" opacity=".52"/></pattern></defs>
+                  <defs><pattern id="map-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--theme-network-dot)" opacity=".52"/></pattern></defs>
                   <rect width="350" height="208" fill="url(#map-dots)"/>
                   <path class="map-route map-route-muted" d="M38 115 108 69 168 106 233 54 310 87"/>
                   <path class="map-route map-route-muted" d="M108 69 122 163 168 106 236 155 310 87"/>

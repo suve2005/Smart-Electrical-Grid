@@ -109,6 +109,7 @@ window.LankaGridMockData = {
       timeFormat: "24",
       analyticsRange: "7d",
       refreshInterval: "60",
+      theme: "dark",
     },
   },
 };

@@ -50,6 +50,21 @@ document.querySelectorAll("[data-app-topbar]").forEach((topbar) => {
   topbar.append(status);
 });
 
+document.querySelectorAll(".header-actions").forEach((header) => {
+  if (header.querySelector("[data-theme-toggle]")) return;
+  const button = document.createElement("button");
+  button.className = "theme-toggle header-icon-button";
+  button.type = "button";
+  button.dataset.themeToggle = "";
+  button.setAttribute("aria-label", "Switch to light mode");
+  button.setAttribute("title", "Switch to light mode");
+  button.innerHTML = `
+    <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  `;
+  header.prepend(button);
+});
+
 const toast = document.querySelector("[data-toast]");
 let toastTimer;
 

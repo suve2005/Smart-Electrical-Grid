@@ -18,63 +18,14 @@
 
 /* 1. TOKENS ---------------------------------------------------------------- */
 :root {
-  color-scheme: light;
-
-  --bg: #eef2fb;
-  --bg-glow: rgba(79, 70, 229, 0.1);
-  --surface: #ffffff;
-  --surface-2: #f3f5fb;
-  --text: #0f172a;
-  --text-muted: #566075;
-  --border: #cfd6e6;
-
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-active: #3730a3;
-  --on-primary: #ffffff;
-  --link: #4338ca;
-  --ring-solid: #4f46e5;
-  --focus-ring: rgba(79, 70, 229, 0.3);
-
-  --danger: #c81e1e;
-  --danger-bg: #fdecec;
-  --success: #15803d;
-  --success-bg: #e8f7ee;
-  --warning: #b45309;
-
-  --shadow: 0 24px 50px -24px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06);
-
-  --radius: 16px;
-  --radius-sm: 10px;
-  --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #0b1020;
-  --bg-glow: rgba(79, 70, 229, 0.22);
-  --surface: #121a30;
-  --surface-2: #1a2340;
-  --text: #e8ecf8;
-  --text-muted: #a3aecb;
-  --border: #2b3658;
-
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-active: #3730a3;
-  --link: #9fadff;
-  --ring-solid: #a5b4fc;
-  --focus-ring: rgba(129, 140, 248, 0.45);
-
-  --danger: #f87171;
-  --danger-bg: rgba(248, 113, 113, 0.12);
-  --success: #4ade80;
-  --success-bg: rgba(74, 222, 128, 0.12);
-  --warning: #fbbf24;
-
-  --shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --bg: var(--theme-auth-background); --bg-glow: var(--theme-auth-glow); --surface: var(--theme-auth-surface);
+  --surface-2: var(--theme-auth-surface-raised); --text: var(--theme-auth-text); --text-muted: var(--theme-auth-muted);
+  --border: var(--theme-auth-border); --primary: var(--theme-primary); --primary-hover: var(--theme-primary-hover);
+  --primary-active: var(--theme-primary-active); --on-primary: var(--theme-on-primary); --link: var(--theme-primary-text);
+  --ring-solid: var(--theme-focus); --focus-ring: var(--theme-primary-border); --danger: var(--theme-danger);
+  --danger-bg: var(--theme-danger-soft); --success: var(--theme-success); --success-bg: var(--theme-success-soft);
+  --warning: var(--theme-warning); --shadow: var(--theme-shadow); --radius: 16px; --radius-sm: 10px;
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 }
 
 /* 2. BASE ------------------------------------------------------------------ */
@@ -201,8 +152,8 @@ svg {
   gap: 4px;
   min-height: 130px; /* slim banner on mobile */
   padding: 20px 24px;
-  color: #ffffff;
-  background-color: #0b1020;
+  color: var(--theme-on-primary);
+  background-color: var(--theme-auth-background);
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -224,13 +175,13 @@ svg {
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(11, 16, 32, 0.78) 0%,
-    rgba(11, 16, 32, 0.3) 50%,
-    rgba(11, 16, 32, 0.5) 100%
+    var(--theme-hero-overlay-strong) 0%,
+    var(--theme-hero-overlay-mid) 50%,
+    var(--theme-hero-overlay) 100%
   );
 }
 .hero--register::before {
-  background: linear-gradient(180deg, rgba(10, 18, 48, 0.35), rgba(10, 18, 48, 0.1));
+  background: linear-gradient(180deg, var(--theme-hero-overlay-mid), var(--theme-hero-overlay-light));
 }
 
 .brand {
@@ -250,8 +201,8 @@ svg {
 .brand-sub {
   font-size: 0.9rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  color: var(--theme-spinner-border);
+  text-shadow: 0 1px 8px var(--theme-shadow-color);
 }
 
 /* Headline + tagline are hidden on the mobile banner */
@@ -263,7 +214,7 @@ svg {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 14px var(--theme-shadow-color);
 }
 .hero-headline span {
   display: block;
@@ -272,8 +223,8 @@ svg {
   margin-top: 14px;
   font-size: 0.95rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.95);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  color: var(--theme-spinner-border);
+  text-shadow: 0 1px 8px var(--theme-shadow-color);
 }
 
 /* 5. FORM PANEL + TYPOGRAPHY ---------------------------------------------- */
@@ -572,7 +523,7 @@ a:hover,
 .btn-primary {
   color: var(--on-primary);
   background-image: linear-gradient(135deg, var(--primary), var(--primary-hover));
-  box-shadow: 0 10px 22px -10px rgba(79, 70, 229, 0.85);
+  box-shadow: 0 10px 22px -10px var(--theme-primary-border);
 }
 .btn-primary:hover {
   background-image: linear-gradient(135deg, var(--primary-hover), var(--primary-active));
