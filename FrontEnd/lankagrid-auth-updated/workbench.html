@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Model, simulate and review power grid engineering scenarios.">
+  <title>Engineering Workbench · LankaGrid</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      var theme = localStorage.getItem("lg-theme");
+      document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    } catch (error) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/workbench.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/mock-data.js" defer></script>
+  <script src="js/workbench.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-app-sidebar data-current="workbench"></aside>
+    <main class="app-main workbench-main">
+      <div class="page-wrap workbench-wrap">
+        <header class="page-header workbench-header">
+          <div>
+            <p class="eyebrow">Engineering / Workspace</p>
+            <h1 class="page-title">Engineering Workbench</h1>
+            <p class="page-description">Build, test and validate grid solutions in a safe simulation environment.</p>
+          </div>
+          <div class="header-actions">
+            <span class="saved-indicator"><span></span> All changes saved</span>
+            <div class="operator-chip">
+              <span class="operator-avatar">AM</span>
+              <span class="operator-copy"><strong>Amaya M.</strong><small>Grid Operator</small></span>
+            </div>
+          </div>
+        </header>
+
+        <section class="workbench-toolbar panel" aria-label="Simulation controls">
+          <div class="mode-tabs" role="tablist" aria-label="Testing mode">
+            <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="simulator">Simulator</button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="sil">SIL Testing</button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="hil">HIL Testing</button>
+          </div>
+          <div class="toolbar-actions">
+            <span class="mode-status"><span class="mode-status-dot"></span><span data-mode-status>Simulator ready</span></span>
+            <button class="btn" type="button" data-save-session>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h9"/></svg>
+              Save Session
+            </button>
+            <button class="btn btn-primary run-button" type="button" data-run-simulation>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
+              <span data-run-label>Run Simulation</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="workbench-grid" aria-label="Engineering workbench">
+          <section class="panel editor-panel" aria-label="Scenario editor">
+            <div class="section-topline">
+              <div><h2 class="panel-title">Scenario Workspace</h2><p class="panel-subtitle">Configure a grid response scenario</p></div>
+              <button class="icon-button" type="button" title="Editor options" aria-label="Editor options">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+              </button>
+            </div>
+            <div class="workspace-tabs" role="tablist" aria-label="Workspace panel">
+              <button class="workspace-tab is-active" type="button" role="tab" aria-selected="true" data-workspace-tab="dsl">DSL Editor</button>
+              <button class="workspace-tab" type="button" role="tab" aria-selected="false" data-workspace-tab="scenarios">Scenarios</button>
+              <button class="workspace-tab" type="button" role="tab" aria-selected="false" data-workspace-tab="results">Results</button>
+            </div>
+            <div class="workspace-pane" data-workspace-pane="dsl">
+              <div class="editor-toolbar"><span class="file-label"><span class="file-dot"></span> load_balance.dsl</span><span class="editor-language">GRID DSL</span></div>
+              <label class="sr-only" for="dsl-editor">Scenario DSL text. The text is displayed only and is never executed.</label>
+              <div class="code-editor">
+                <pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre>
+                <textarea id="dsl-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editor-safety-note">scenario "Colombo North Load Balance" {
+  network: "western-province"
+  time_window: "18:00-20:00"
+
+  constraints {
+    voltage_range: [0.95, 1.05]
+    max_transformer_load: 0.90
+  }
+
+  action: balance_load(feeder: "F-12")
+  objective: minimize_voltage_deviation
+}</textarea>
+              </div>
+              <p class="editor-safety-note" id="editor-safety-note"><span>i</span> Editor content is a mock scenario and is never executed.</p>
+            </div>
+            <div class="workspace-pane scenarios-pane" data-workspace-pane="scenarios" hidden>
+              <p class="pane-intro">Choose a saved scenario to load into the editor.</p>
+              <button class="scenario-choice is-selected" type="button" data-scenario="load">
+                <span class="scenario-choice-icon">↗</span><span><strong>Colombo North Load Balance</strong><small>Peak demand · 18:00–20:00</small></span><span class="scenario-check">✓</span>
+              </button>
+              <button class="scenario-choice" type="button" data-scenario="voltage">
+                <span class="scenario-choice-icon">⌁</span><span><strong>Voltage Support · Gampaha</strong><small>Reactive power · 14:00–16:00</small></span><span class="scenario-check">✓</span>
+              </button>
+              <button class="scenario-choice" type="button" data-scenario="transformer">
+                <span class="scenario-choice-icon">◉</span><span><strong>Transformer Load Relief</strong><small>Thermal limit · 17:00–19:00</small></span><span class="scenario-check">✓</span>
+              </button>
+            </div>
+            <div class="workspace-pane results-pane" data-workspace-pane="results" hidden>
+              <div class="results-pane-state" data-results-pane-state>
+                <span class="results-state-icon">◷</span><strong>No run in this session yet</strong><span>Run a simulation to see its summary here.</span>
+              </div>
+              <div class="results-summary" data-results-summary hidden></div>
+            </div>
+            <div class="editor-bottom"><span>Ln 11, Col 1</span><span><span class="status-dot"></span> DSL ready</span></div>
+          </section>
+
+          <section class="center-column">
+            <section class="panel results-panel" aria-labelledby="results-title">
+              <div class="section-topline results-heading">
+                <div><h2 class="panel-title" id="results-title">Simulation Results</h2><p class="panel-subtitle" data-results-caption>Run a simulation to generate a network analysis.</p></div>
+                <span class="result-status" data-result-status>Not run</span>
+              </div>
+              <div class="table-wrap">
+                <table class="results-table">
+                  <thead><tr><th>BUS / SUBSTATION</th><th>BEFORE (p.u.)</th><th>AFTER (p.u.)</th><th>CHANGE</th><th>STATUS</th></tr></thead>
+                  <tbody data-results-table>
+                    <tr class="table-placeholder"><td colspan="5"><span class="placeholder-mark">◌</span>Simulation results will appear here</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel chart-panel" aria-labelledby="voltage-title">
+              <div class="section-topline chart-heading">
+                <div><h2 class="panel-title" id="voltage-title">Voltage Profile</h2><p class="panel-subtitle">Bus voltage before and after the proposed solution</p></div>
+                <div class="chart-legend"><span><i class="legend-before"></i>Before</span><span><i class="legend-after"></i>After</span></div>
+              </div>
+              <div class="chart-wrap">
+                <svg class="voltage-chart" viewBox="0 0 640 230" role="img" aria-label="Voltage profile chart comparing before and after values">
+                  <defs><linearGradient id="after-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--theme-chart-after)" stop-opacity=".24"/><stop offset="1" stop-color="var(--theme-chart-after)" stop-opacity="0"/></linearGradient></defs>
+                  <g class="chart-grid">
+                    <line x1="56" y1="27" x2="620" y2="27"/><line x1="56" y1="68" x2="620" y2="68"/>
+                    <line x1="56" y1="109" x2="620" y2="109"/><line x1="56" y1="150" x2="620" y2="150"/><line x1="56" y1="191" x2="620" y2="191"/>
+                  </g>
+                  <g class="chart-y-labels"><text x="12" y="31">1.05</text><text x="12" y="72">1.00</text><text x="12" y="113">0.95</text><text x="12" y="154">0.90</text><text x="12" y="195">0.85</text></g>
+                  <line class="threshold-line" x1="56" y1="109" x2="620" y2="109"/><text class="threshold-label" x="563" y="103">Limit 0.95</text>
+                  <path class="after-area" d="M80 76 L196 80 L312 72 L428 78 L544 70 L544 191 L80 191 Z"/>
+                  <path class="chart-line chart-line-after" d="M80 76 L196 80 L312 72 L428 78 L544 70"/>
+                  <path class="chart-line chart-line-before" d="M80 127 L196 116 L312 107 L428 121 L544 99"/>
+                  <g class="after-points"><circle cx="80" cy="76" r="4"/><circle cx="196" cy="80" r="4"/><circle cx="312" cy="72" r="4"/><circle cx="428" cy="78" r="4"/><circle cx="544" cy="70" r="4"/></g>
+                  <g class="before-points"><circle cx="80" cy="127" r="4"/><circle cx="196" cy="116" r="4"/><circle cx="312" cy="107" r="4"/><circle cx="428" cy="121" r="4"/><circle cx="544" cy="99" r="4"/></g>
+                  <g class="chart-x-labels"><text x="80" y="216">Bus 01</text><text x="196" y="216">Bus 04</text><text x="312" y="216">Bus 08</text><text x="428" y="216">Bus 12</text><text x="544" y="216">Bus 16</text></g>
+                </svg>
+              </div>
+              <div class="chart-footnote"><span><span class="status-dot"></span> 5 buses analysed</span><span>Voltage in per unit (p.u.)</span></div>
+            </section>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel network-panel" aria-labelledby="network-title">
+              <div class="section-topline">
+                <div><h2 class="panel-title" id="network-title">Network Preview</h2><p class="panel-subtitle">Western Province · 5 buses</p></div>
+                <button class="icon-button" type="button" title="Expand network preview" aria-label="Expand network preview">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"/></svg>
+                </button>
+              </div>
+              <div class="network-map">
+                <svg viewBox="0 0 350 208" role="img" aria-label="Schematic network preview showing five connected substations">
+                  <defs><pattern id="map-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--theme-network-dot)" opacity=".52"/></pattern></defs>
+                  <rect width="350" height="208" fill="url(#map-dots)"/>
+                  <path class="map-route map-route-muted" d="M38 115 108 69 168 106 233 54 310 87"/>
+                  <path class="map-route map-route-muted" d="M108 69 122 163 168 106 236 155 310 87"/>
+                  <path class="map-route map-route-active" d="M38 115 108 69 168 106 233 54 310 87"/>
+                  <path class="map-route map-route-active" d="M108 69 122 163 168 106 236 155 310 87"/>
+                  <g class="map-node node-primary" transform="translate(38 115)"><circle class="node-halo" r="13"/><circle class="node-core" r="6"/><text x="-5" y="29">CMB-N</text></g>
+                  <g class="map-node node-good" transform="translate(108 69)"><circle class="node-halo" r="12"/><circle class="node-core" r="5"/><text x="-17" y="-14">KELANIYA</text></g>
+                  <g class="map-node node-good" transform="translate(168 106)"><circle class="node-halo" r="12"/><circle class="node-core" r="5"/><text x="-13" y="26">RAGAMA</text></g>
+                  <g class="map-node node-good" transform="translate(233 54)"><circle class="node-halo" r="12"/><circle class="node-core" r="5"/><text x="-14" y="-14">WATTALA</text></g>
+                  <g class="map-node node-good" transform="translate(310 87)"><circle class="node-halo" r="12"/><circle class="node-core" r="5"/><text x="-12" y="25">JA-ELA</text></g>
+                  <g class="map-node node-good" transform="translate(122 163)"><circle class="node-halo" r="12"/><circle class="node-core" r="5"/></g>
+                  <g class="map-node node-good" transform="translate(236 155)"><circle class="node-halo" r="12"/><circle class="node-core" r="5"/></g>
+                </svg>
+                <div class="map-legend"><span><i class="legend-node-active"></i> Selected feeder</span><span><i class="legend-node-good"></i> Healthy</span></div>
+              </div>
+            </section>
+
+            <section class="panel deploy-panel" aria-labelledby="deploy-title">
+              <div class="deploy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <div class="deploy-copy"><h2 class="panel-title" id="deploy-title">Deploy Solution</h2><p class="panel-subtitle">Request an engineering review before applying changes to the grid.</p></div>
+              <div class="deploy-summary"><span>Solution status</span><strong data-solution-status>Awaiting simulation</strong></div>
+              <button class="btn btn-primary approval-button" type="button" data-request-approval disabled>
+                Request Approval <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <p class="approval-note">Changes are never deployed automatically.</p>
+            </section>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+</body>
+</html>

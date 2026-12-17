@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Review and generate LankaGrid network performance reports.">
+  <title>Reports · LankaGrid</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      var theme = localStorage.getItem("lg-theme");
+      document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    } catch (error) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/reports.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/mock-data.js" defer></script>
+  <script src="js/reports.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-app-sidebar data-current="reports"></aside>
+    <main class="app-main">
+      <div class="page-wrap">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Grid operations / Insights</p>
+            <h1 class="page-title">Reports</h1>
+            <p class="page-description">Explore network performance and operational trends.</p>
+          </div>
+          <div class="header-actions" data-app-topbar></div>
+          <button class="btn btn-primary generate-button" type="button" data-open-generate>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Generate Report
+          </button>
+        </header>
+
+        <section class="report-summary" aria-label="Report summary">
+          <article class="summary-card panel">
+            <span class="summary-icon summary-icon--blue" aria-hidden="true">▤</span>
+            <div><p>Total Reports</p><strong data-total-reports>0</strong><small>Across all report types</small></div>
+          </article>
+          <article class="summary-card panel">
+            <span class="summary-icon summary-icon--green" aria-hidden="true">↗</span>
+            <div><p>Generated This Month</p><strong data-month-reports>0</strong><small>Since the start of this month</small></div>
+          </article>
+          <article class="summary-card panel">
+            <span class="summary-icon summary-icon--amber" aria-hidden="true">◷</span>
+            <div><p>Scheduled</p><strong data-scheduled-reports>0</strong><small>Upcoming report schedules</small></div>
+          </article>
+        </section>
+
+        <section class="reports-panel panel" aria-label="Reports list">
+          <div class="reports-heading">
+            <div><h2 class="panel-title">All Reports</h2><p class="panel-subtitle">Generated network and simulation reports</p></div>
+            <span class="report-total" data-filtered-count>0 reports</span>
+          </div>
+          <div class="report-filters">
+            <label class="search-control">
+              <span class="sr-only">Search reports</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input type="search" placeholder="Search reports..." data-report-search>
+            </label>
+            <label class="select-control"><span class="sr-only">Filter by report type</span>
+              <select data-report-type><option value="all">All report types</option></select>
+            </label>
+            <label class="select-control"><span class="sr-only">Filter by date range</span>
+              <select data-date-range>
+                <option value="all">Any date</option><option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option><option value="year">This year</option>
+              </select>
+            </label>
+          </div>
+          <div class="reports-table-wrap">
+            <table class="reports-table">
+              <thead><tr><th>Name</th><th>Type</th><th>Period</th><th>Created</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody data-report-rows></tbody>
+            </table>
+          </div>
+          <div class="reports-empty" data-reports-empty hidden>
+            <span class="reports-empty-icon">⌕</span>
+            <strong>No reports match your filters</strong>
+            <span>Try changing the search text, report type or date range.</span>
+          </div>
+          <footer class="reports-footer"><span data-reports-footer>Showing 0 reports</span><span>Report data is sample content</span></footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="report-dialog" data-generate-dialog aria-labelledby="generate-title">
+    <form class="dialog-form" data-generate-form novalidate>
+      <div class="dialog-heading">
+        <div><p class="eyebrow">Report builder</p><h2 id="generate-title">Generate Report</h2><p>Choose a report type and reporting period.</p></div>
+        <button class="icon-button" type="button" data-close-generate aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <label class="form-field"><span>Report type</span><select name="type" required data-generate-type></select><small data-error-for="type"></small></label>
+      <div class="date-fields">
+        <label class="form-field"><span>Start date</span><input name="start" type="date" required data-generate-start><small data-error-for="start"></small></label>
+        <label class="form-field"><span>End date</span><input name="end" type="date" required data-generate-end><small data-error-for="end"></small></label>
+      </div>
+      <p class="dialog-status" data-generate-status role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close-generate>Cancel</button>
+        <button class="btn btn-primary" type="submit" data-generate-submit>Generate Report</button>
+      </div>
+    </form>
+  </dialog>
+
+  <button class="preview-backdrop" type="button" data-close-preview aria-label="Close report preview" hidden></button>
+  <aside class="report-preview panel" data-report-preview aria-labelledby="preview-title" aria-hidden="true" hidden>
+    <div class="preview-header">
+      <div><p class="eyebrow">Report preview</p><h2 id="preview-title" data-preview-title>Report</h2></div>
+      <button class="icon-button" type="button" data-close-preview aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="preview-meta" data-preview-meta></p>
+    <h3>Key figures</h3>
+    <div class="preview-figures" data-preview-figures></div>
+    <h3>Period trend</h3>
+    <div class="preview-chart">
+      <svg viewBox="0 0 360 170" role="img" aria-label="Sample report trend chart" data-preview-chart></svg>
+    </div>
+    <p class="preview-note">Illustrative sample data for interface preview.</p>
+  </aside>
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+</body>
+</html>

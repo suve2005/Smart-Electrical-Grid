@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><title>Digital Twin · LankaGrid</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("lg-theme")==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+  <link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/grid-monitoring.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/mock-data.js" defer></script>
+  <script src="js/grid-data.js" defer></script>
+  <script src="js/grid-components.js" defer></script>
+  <script src="js/grid-monitoring.js" defer></script>
+  
+</head>
+<body data-grid-page="twin">
+  <div class="app-shell" >
+    <aside class="sidebar" data-app-sidebar data-current="twin"></aside>
+    <main class="app-main"><div class="page-wrap">
+      <header class="page-header gm-header"><div><p class="eyebrow">Grid Operations / Colombo North</p><h1 class="page-title">Digital Twin</h1><p class="page-description">Inspect the network, individual assets and historical conditions.</p></div><div class="header-actions" data-app-topbar></div></header>
+      <div class="gm-demo"><strong>Sample data · Read-only</strong><span>Illustrative 11 kV / 400 V network. No live telemetry or equipment control.</span><a href="index.html">Sign in</a></div>
+      
+<section class="panel gm-panel gm-playback"><div class="panel-heading"><div><h2 class="panel-title">Historical playback</h2><div id="gm-frame-label" class="panel-subtitle">Latest sample · 17 Dec 2026</div></div><div class="gm-network-controls"><button id="gm-prev" class="btn" aria-label="Previous snapshot">←</button><button id="gm-play" class="btn">Play</button><button id="gm-next" class="btn" aria-label="Next snapshot">→</button><button id="gm-latest" class="btn">Latest</button></div></div><label class="gm-sr" for="gm-frame">Select historical snapshot</label><input id="gm-frame" type="range" min="0" max="3" value="3" step="1"><div class="gm-playback-labels"><span>17:00</span><span>17:45</span><span>18:00</span><span>18:20</span></div></section>
+<div class="gm-filter-row"><div><strong>Network topology</strong><div class="panel-subtitle" id="gm-filter-note">Sample status filter</div></div><label>Status <select id="gm-filter" class="gm-select"><option value="all">All statuses</option><option value="normal">Normal</option><option value="warning">Warning</option><option value="critical">Critical</option><option value="open">Normally open</option></select></label></div>
+<section class="gm-twin-grid gm-network-layout">
+  <article class="panel gm-panel"><div class="panel-heading"><div><h2 class="panel-title">11 kV / 400 V distribution network</h2><div class="panel-subtitle" id="gm-network-note">Select an asset · Drag empty space to pan</div></div><div class="gm-network-controls"><button class="btn" id="gm-zoom-out" aria-label="Zoom out">−</button><span id="gm-zoom" aria-live="polite">100%</span><button class="btn" id="gm-zoom-in" aria-label="Zoom in">+</button><button class="btn" id="gm-reset">Reset</button></div></div>
+  <div class="gm-network" id="gm-network"></div><div class="gm-legend"><span><i class="gm-dot gm-normal"></i> Normal</span><span><i class="gm-dot gm-warning"></i> Warning</span><span><i class="gm-dot gm-critical"></i> Critical</span><span><i class="gm-dash"></i> Normally open tie</span><span><i class="gm-dot gm-phase-r"></i> R</span><span><i class="gm-dot gm-phase-y"></i> Y</span><span><i class="gm-dot gm-phase-b"></i> B</span></div></article>
+  <article class="panel gm-panel" aria-live="polite"><div class="panel-heading"><h2 class="panel-title">Asset inspector</h2></div><div id="gm-asset-details"></div></article>
+</section>
+<section class="panel gm-panel gm-investigation"><div class="gm-page-tabs" role="group" aria-label="Investigation views"><button data-view="inventory" aria-pressed="true">Asset inventory</button><button data-view="incidents" aria-pressed="false">Incidents</button><button data-view="events" aria-pressed="false">Event history</button></div><section class="gm-tab-content" id="gm-view-inventory"><div class="panel-heading"><div><h2 class="panel-title">Asset inventory</h2><div class="panel-subtitle" id="gm-asset-count"></div></div><input class="gm-search" id="gm-search" type="search" aria-label="Search assets" placeholder="Search ID, name or type"></div><div class="gm-table-wrap"><table class="gm-table"><thead><tr><th>Asset</th><th>Type</th><th>Phase</th><th>Voltage (p.u.)</th><th>Loading (%)</th><th>Power (kW)</th><th>Source (sample)</th><th>Status</th></tr></thead><tbody id="gm-asset-rows"></tbody></table></div></section>
+<section class="gm-tab-content gm-incident-grid" id="gm-view-incidents" hidden>
+  <article class="gm-incident-pane"><div class="panel-heading"><div><h2 class="panel-title">Incident queue</h2><div class="panel-subtitle">Alarms, predictions and faults · synthetic</div></div><label><span class="gm-sr">Filter incidents</span><select id="gm-incident-filter" class="gm-select"><option value="all">All incidents</option><option value="Alarm">Alarms</option><option value="Prediction">Predictions</option><option value="Fault">Faults</option></select></label></div><div id="gm-incidents" class="gm-alert-list"></div></article>
+  <article class="gm-incident-pane" aria-live="polite"><div class="panel-heading"><h2 class="panel-title">Incident investigation</h2></div><div id="gm-incident-details"></div></article>
+</section>
+<section class="gm-tab-content" id="gm-view-events" hidden><div class="panel-heading"><div><h2 class="panel-title">Event history</h2><div class="panel-subtitle">Events up to selected snapshot · mock record, not a live audit log</div></div></div><div class="gm-table-wrap"><table class="gm-table"><thead><tr><th>Time</th><th>Event</th><th>Actor</th><th>Source (sample)</th><th>Detail</th></tr></thead><tbody id="gm-events"></tbody></table></div></section>
+</section>
+    </div></main>
+  </div><div class="toast" data-toast role="status" hidden></div>
+</body></html>

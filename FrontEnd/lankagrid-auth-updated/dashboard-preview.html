@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><title>Dashboard · LankaGrid</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("lg-theme")==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+  <link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/grid-monitoring.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/mock-data.js" defer></script>
+  <script src="js/grid-data.js" defer></script>
+  <script src="js/grid-components.js" defer></script>
+  <script src="js/grid-monitoring.js" defer></script>
+  
+</head>
+<body data-grid-page="dashboard">
+  <div class="app-shell" >
+    <aside class="sidebar" data-app-sidebar data-current="dashboard"></aside>
+    <main class="app-main"><div class="page-wrap">
+      <header class="page-header gm-header"><div><p class="eyebrow">Grid Operations / Colombo North</p><h1 class="page-title">Dashboard</h1><p class="page-description">Operational condition, incidents and asset telemetry.</p></div><div class="header-actions" data-app-topbar></div></header>
+      <div class="gm-demo"><strong>Sample data · Read-only</strong><span>Illustrative 11 kV / 400 V network. No live telemetry or equipment control.</span><a href="index.html">Sign in</a></div>
+      
+
+<section class="gm-kpis gm-primary-kpis" id="gm-primary-kpis" aria-label="Network overview indicators"></section>
+<section class="panel gm-condition-strip" aria-label="Operational condition"><div class="gm-condition-title"><strong>Operational condition</strong><span id="gm-health-badge"></span><small>17 Dec 2026 · 18:20 SLST</small></div><div class="gm-status-kpis" id="gm-kpis"></div></section>
+<section class="gm-overview-grid">
+  <article class="panel gm-panel"><div class="panel-heading"><div><h2 class="panel-title">11 kV / 400 V distribution network</h2><div class="panel-subtitle" id="gm-network-note">Select an asset · Drag empty space to pan</div></div><div class="gm-network-controls"><button class="btn" id="gm-zoom-out" aria-label="Zoom out">−</button><span id="gm-zoom" aria-live="polite">100%</span><button class="btn" id="gm-zoom-in" aria-label="Zoom in">+</button><button class="btn" id="gm-reset">Reset</button></div></div>
+  <div class="gm-network" id="gm-network"></div><div class="gm-legend"><span><i class="gm-dot gm-normal"></i> Normal</span><span><i class="gm-dot gm-warning"></i> Warning</span><span><i class="gm-dot gm-critical"></i> Critical</span><span><i class="gm-dash"></i> Normally open tie</span><span><i class="gm-dot gm-phase-r"></i> R</span><span><i class="gm-dot gm-phase-y"></i> Y</span><span><i class="gm-dot gm-phase-b"></i> B</span></div><div class="gm-preview-selection" id="gm-asset-details" aria-live="polite"></div></article>
+
+<aside class="gm-overview-side">
+  <article class="panel gm-panel"><div class="panel-heading"><div><h2 class="panel-title">Active incidents</h2><div class="panel-subtitle">Alarms, faults and predictions</div></div><a class="gm-panel-link" href="digital-twin.html?view=incidents">View all →</a></div><div id="gm-incidents" class="gm-alert-list gm-compact-alerts"></div></article>
+  <article class="panel gm-panel"><div class="panel-heading"><div><h2 class="panel-title">Voltage stability</h2><div class="panel-subtitle">Minimum network voltage · 17 Dec · sample snapshots</div></div><a class="gm-panel-link" href="analytics.html">Analytics →</a></div>
+  <div class="gm-analytics-stats"><div class="gm-inline-stat"><span>Latest minimum (p.u.)</span><strong id="gm-voltage-latest"></strong></div><div class="gm-inline-stat"><span>Lower threshold (p.u.)</span><strong id="gm-voltage-limit"></strong></div></div>
+  <div class="gm-chart" id="gm-voltage-trend"></div>
+  <p class="gm-chart-note"><span id="gm-voltage-condition"></span> · Dashed line: illustrative lower limit. Historical sample sequence, not live readings.</p></article>
+</aside></section>
+<section class="panel gm-panel gm-communications"><div><h2 class="panel-title">Device communications</h2><div class="panel-subtitle">Sample sensor snapshot</div></div><div id="gm-device-summary"></div><a href="device-health.html" class="btn">Device health →</a></section>
+    </div></main>
+  </div><div class="toast" data-toast role="status" hidden></div>
+</body></html>

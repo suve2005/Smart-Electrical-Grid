@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><title>Analytics · LankaGrid</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("lg-theme")==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+  <link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/grid-monitoring.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/mock-data.js" defer></script>
+  <script src="js/grid-data.js" defer></script>
+  <script src="js/grid-components.js" defer></script>
+  <script src="js/grid-monitoring.js" defer></script>
+  
+</head>
+<body data-grid-page="analytics">
+  <div class="app-shell" >
+    <aside class="sidebar" data-app-sidebar data-current="analytics"></aside>
+    <main class="app-main"><div class="page-wrap">
+      <header class="page-header gm-header"><div><p class="eyebrow">Grid Operations / Colombo North</p><h1 class="page-title">Analytics</h1><p class="page-description">Reliability, losses, loading, voltage quality and restoration.</p></div><div class="header-actions" data-app-topbar></div></header>
+      <div class="gm-demo"><strong>Sample data · Read-only</strong><span>Illustrative 11 kV / 400 V network. No live telemetry or equipment control.</span><a href="index.html">Sign in</a></div>
+      
+<section class="panel gm-panel gm-analytics-toolbar"><div><h2 class="panel-title">Historical performance</h2><div class="gm-date-label" id="gm-range-note"></div><div class="panel-subtitle">Sample history · Sri Lanka Standard Time (UTC+05:30)</div></div>
+<div class="gm-analytics-actions"><div class="gm-range" role="group" aria-label="Time range"><button data-range="24h" aria-pressed="false">24h</button><button data-range="7d" aria-pressed="true">7d</button><button data-range="30d" aria-pressed="false">30d</button></div><label class="gm-sample-label" for="gm-sample-point">Inspect period <select class="gm-select" id="gm-sample-point"></select></label><div class="gm-mini-tabs" role="group" aria-label="Display mode"><button data-analytics-view="charts" aria-pressed="true">Charts</button><button data-analytics-view="table" aria-pressed="false">Data table</button></div></div></section>
+<div class="gm-period-summary"><strong id="gm-selected-date"></strong><span>Selected period highlighted across charts · gaps = not applicable</span></div>
+<section id="gm-analytics" class="gm-analytics-grid" aria-label="Six analytics widgets"></section>
+<section id="gm-analytics-table" class="panel gm-panel" hidden><div class="panel-heading"><div><h2 class="panel-title">Historical data</h2><div class="panel-subtitle">All nine required metrics and R/Y/B phase voltages · sample</div></div></div><div class="gm-table-wrap"><table class="gm-table gm-date-table"><thead><tr><th>Date / period</th><th>SAIFI<br>int./customer</th><th>SAIDI<br>h/customer</th><th>CAIDI<br>h/interruption</th><th>Energy loss<br>kWh</th><th>TX loading<br>%</th><th>Voltage violations</th><th>Phase imbalance<br>%</th><th>Faults</th><th>Restoration<br>min</th><th>R<br>p.u.</th><th>Y<br>p.u.</th><th>B<br>p.u.</th></tr></thead><tbody id="gm-analytics-rows"></tbody></table></div></section>
+    </div></main>
+  </div><div class="toast" data-toast role="status" hidden></div>
+</body></html>

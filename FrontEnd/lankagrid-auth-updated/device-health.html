@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><title>Device health · LankaGrid</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("lg-theme")==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+  <link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/grid-monitoring.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/mock-data.js" defer></script>
+  <script src="js/grid-data.js" defer></script>
+  <script src="js/grid-components.js" defer></script>
+  <script src="js/grid-monitoring.js" defer></script>
+  
+</head>
+<body data-grid-page="devices">
+  <div class="app-shell" >
+    <aside class="sidebar" data-app-sidebar data-current="devices"></aside>
+    <main class="app-main"><div class="page-wrap">
+      <header class="page-header gm-header"><div><p class="eyebrow">Grid Operations / Colombo North</p><h1 class="page-title">Device health</h1><p class="page-description">Inspect communication status, missing readings and measurement residuals.</p></div><div class="header-actions" data-app-topbar></div></header>
+      <div class="gm-demo"><strong>Sample data · Read-only</strong><span>Illustrative 11 kV / 400 V network. No live telemetry or equipment control.</span><a href="index.html">Sign in</a></div>
+      
+<section class="gm-device-overview" id="gm-device-kpis" aria-label="Device indicators"></section>
+<section class="gm-sensor-layout"><article class="panel gm-panel"><div class="panel-heading gm-wrap-heading"><div><h2 class="panel-title">Sensor diagnostics</h2><div class="panel-subtitle" id="gm-sensor-count"></div></div><div class="gm-network-controls"><label class="gm-sr" for="gm-sensor-filter">Communication status</label><select class="gm-select" id="gm-sensor-filter"><option value="all">All devices</option><option>Online</option><option>Delayed</option><option>Offline</option></select><input class="gm-search" id="gm-sensor-search" placeholder="Search device" aria-label="Search device"></div></div><div class="gm-table-wrap"><table class="gm-table"><thead><tr><th>Device / asset</th><th>Communication</th><th>Reading age</th><th>Quality</th><th>Calibration due</th></tr></thead><tbody id="gm-sensor-rows"></tbody></table></div></article>
+<article class="panel gm-panel" aria-live="polite"><div class="panel-heading"><h2 class="panel-title">Device inspector</h2></div><div id="gm-device-details"></div></article></section>
+    </div></main>
+  </div><div class="toast" data-toast role="status" hidden></div>
+</body></html>
